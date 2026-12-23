@@ -1,2 +1,0 @@
-# EnglishtesterForCommunity
-Tester english
