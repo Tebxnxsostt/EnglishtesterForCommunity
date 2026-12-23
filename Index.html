@@ -1,0 +1,94 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10182f"><title>English Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#243d69,#091020 42%);color:#f4f7ff;font:16px system-ui,sans-serif}.wrap{max-width:850px;margin:auto;padding:22px 16px 50px}.brand{font-weight:900;letter-spacing:3px;margin:8px 0 22px}.hero,.panel{background:#152441;border:1px solid #344b70;border-radius:24px;padding:clamp(20px,5vw,42px);box-shadow:0 15px 45px #0004}.eyebrow{color:#83e2df;font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(36px,7vw,58px);line-height:1.04;margin:12px 0}.hero h1 span{color:#8ebaff}.muted{color:#adbbd2;line-height:1.6}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.chip{background:#ffffff10;border:1px solid #ffffff20;border-radius:12px;padding:9px 12px;font-size:13px}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.level{background:#172947;border:1px solid #344b70;border-radius:18px;padding:20px;text-align:left;color:white;cursor:pointer;min-height:150px}.level:hover{border-color:#8ebaff;background:#20375d}.level b{display:block;font-size:34px;margin:8px 0}.tag{color:#8ebaff;font-size:11px;letter-spacing:2px;font-weight:800}.panel{margin-top:22px}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;color:#aebbd0;font-size:13px}.track{height:7px;background:#ffffff18;border-radius:8px;margin:14px 0 24px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#8ebaff,#83e2df);width:0}.kind{color:#83e2df;font-size:11px;letter-spacing:2px;font-weight:800}.question{font-size:24px;line-height:1.35}.passage{padding:15px;background:#ffffff0c;border-left:3px solid #8ebaff;border-radius:8px;line-height:1.6;color:#d9e4f6}.options{display:grid;gap:10px;margin-top:18px}.opt{background:#0d1a30;color:white;border:1px solid #344b70;border-radius:13px;padding:14px;text-align:left;cursor:pointer}.opt.sel{background:#28456f;border-color:#8ebaff}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer}.primary{background:linear-gradient(120deg,#8ebaff,#83e2df);color:#07152b}.secondary{background:#ffffff12;color:white;border:1px solid #344b70}.btn:disabled{opacity:.35}.score{text-align:center;font-size:48px;font-weight:900;color:#83e2df}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.box{background:#ffffff0b;border:1px solid #344b70;border-radius:15px;padding:16px}.box h3{margin:0 0 8px}.reviewitem{border-top:1px solid #344b70;padding:12px 0}.good{color:#83e2b0}.bad{color:#ffaaaa}footer{text-align:center;color:#8392ac;font-size:12px;margin-top:30px}@media(max-width:620px){.levels,.grid{grid-template-columns:1fr}.level{min-height:0}.question{font-size:21px}}
+</style></head><body><div class="wrap"><div class="brand">✦ ENGLISH LAB</div>
+<section class="hero"><div class="eyebrow">YOUR ENGLISH JOURNEY STARTS HERE</div><h1>Build your English.<br><span>One test at a time.</span></h1><p class="muted">Practica gramática, vocabulario, lectura y conversaciones cotidianas. Cada intento mezcla preguntas distintas para que sigas aprendiendo.</p><div class="chips"><span class="chip">✦ 15 preguntas</span><span class="chip">↻ Orden aleatorio</span><span class="chip">✓ Resultados al instante</span></div></section>
+<main id="home"><h2>Choose your level</h2><p class="muted">Selecciona el nivel que quieres practicar.</p><div class="levels"><button class="level" data-level="A1"><span class="tag">BEGINNER</span><b>A1</b><span class="muted">Frases básicas y vocabulario cotidiano.</span></button><button class="level" data-level="A2"><span class="tag">ELEMENTARY</span><b>A2</b><span class="muted">Situaciones comunes, pasado y futuro.</span></button><button class="level" data-level="B1"><span class="tag">INTERMEDIATE</span><b>B1</b><span class="muted">Opiniones, lecturas y gramática intermedia.</span></button></div></main>
+<section id="quiz" class="panel hidden"><div class="topline"><span id="lev"></span><span id="count"></span></div><div class="track"><div class="bar" id="bar"></div></div><div class="kind" id="kind"></div><h2 class="question" id="prompt"></h2><div class="passage hidden" id="passage"></div><div class="options" id="options"></div><div class="actions"><button class="btn secondary" id="exit">Salir</button><button class="btn primary" id="next" disabled>Siguiente →</button></div></section>
+<section id="results" class="panel hidden"><div class="eyebrow">TEST COMPLETED</div><h2 id="resultTitle"></h2><div class="score" id="score"></div><p class="muted" id="message"></p><div class="grid"><div class="box"><h3 class="good">✦ Tus fortalezas</h3><p id="strong"></p></div><div class="box"><h3 class="bad">↗ Para mejorar</h3><p id="weak"></p></div></div><div class="box" style="margin-top:12px"><h3>Tu siguiente paso</h3><p id="tip"></p></div><h3>Revisión de respuestas</h3><div id="review"></div><div class="actions"><button class="btn secondary" id="homebtn">Inicio</button><button class="btn primary" id="retry">Nuevo intento ↻</button></div></section><footer>ENGLISH LAB · Practice a little every day.</footer></div>
+<script>
+const data={
+A1:[
+["Grammar","Choose the correct sentence.",null,["She are my sister.","She is my sister.","She am my sister."],1],
+["Vocabulary","What is the opposite of “big”?",null,["Small","Tall","Long"],0],
+["Grammar","Complete: I ___ from Colombia.",null,["is","are","am"],2],
+["Conversation","Someone says “How are you?” What is a natural reply?",null,["I'm fine, thanks.","I'm thirteen years.","I have fine."],0],
+["Vocabulary","Which word means “jueves”?",null,["Tuesday","Thursday","Saturday"],1],
+["Grammar","Choose the correct plural.",null,["Two childs","Two childes","Two children"],2],
+["Reading","How old is Emma?","Hi! My name is Emma. I'm 12 years old. I live in London with my parents and my dog, Max.",["Ten","Twelve","Twenty"],1],
+["Reading","How does Tom go to school?","Tom gets up at seven. He has breakfast and goes to school by bus.",["By car","By bus","On foot"],1],
+["Grammar","He ___ coffee every morning.",null,["drink","drinks","drinking"],1],
+["Conversation","You want to know someone's name. What do you ask?",null,["What is your name?","How old is your name?","Where name you?"],0],
+["Vocabulary","Which one is clothing?",null,["Window","Jacket","Kitchen"],1],
+["Grammar","She has ___ apple.",null,["a","an","the"],1],
+["Conversation","Your friend says “Thank you!” You reply:",null,["You're welcome.","Good night.","Excuse me?"],0],
+["Grammar","They ___ students.",null,["am","is","are"],2],
+["Vocabulary","What time is 8:30?",null,["Half past eight","Half past nine","A quarter to eight"],0],
+["Grammar","I ___ like tea.",null,["don't","doesn't","isn't"],0],
+["Reading","When is the café closed?","The café opens at 8 a.m. and closes at 6 p.m. It is closed on Sundays.",["Mondays","Sundays","Fridays"],1],
+["Vocabulary","Which word means “cansado”?",null,["Tired","Thirsty","Hungry"],0],
+["Grammar","There ___ two books on the table.",null,["is","are","am"],1],
+["Conversation","You didn't hear something. What can you say politely?",null,["Repeat now!","Can you say that again, please?","You talk bad."],1],
+["Grammar","This is ___ phone. (I)",null,["my","me","mine's"],0],
+["Vocabulary","Where can you borrow books?",null,["Library","Bakery","Airport"],0],
+["Grammar","We ___ TV in the evening.",null,["watches","watch","watching"],1],
+["Conversation","Someone says “Nice to meet you.” You reply:",null,["Nice to meet you too.","I'm meeting yesterday.","See you breakfast."],0]],
+A2:[
+["Grammar","I ___ my homework yesterday.",null,["do","did","done"],1],
+["Grammar","Choose the correct sentence.",null,["She has lived here for two years.","She live here since two years.","She living here for two years."],0],
+["Conversation","Your friend invites you out, but you are busy.",null,["I'd love to, but I'm busy today.","I don't want never.","I am busy yesterday."],0],
+["Vocabulary","What does “crowded” mean?",null,["Very quiet","Full of people","Very expensive"],1],
+["Grammar","We are ___ visit our grandparents tomorrow.",null,["going to","go","will to"],0],
+["Reading","Where will they meet?","The movie starts at 7:30. Let's meet outside the cinema at 7:10. Don't forget your ticket!",["At the station","Outside the cinema","At home"],1],
+["Grammar","Choose the correct comparative.",null,["more cheap","cheaper","the cheap"],1],
+["Conversation","You want to order food in a restaurant.",null,["Could I have the chicken, please?","Give chicken for me now.","I have chicken yesterday."],0],
+["Grammar","There isn't ___ milk left.",null,["many","much","a few"],1],
+["Vocabulary","A person who repairs cars is a...",null,["Mechanic","Waiter","Nurse"],0],
+["Grammar","Past form of “buy”.",null,["Buyed","Bought","Buying"],1],
+["Reading","How is Lena travelling today?","Lena usually cycles to work, but today it is raining, so she is taking the train.",["By bicycle","By train","By taxi"],1],
+["Grammar","If it rains, we ___ stay at home.",null,["will","would","are"],0],
+["Conversation","Your classmate asks your opinion about a book.",null,["I thought it was interesting.","I am agree book.","It has pages yesterday."],0],
+["Vocabulary","What does “borrow” mean?",null,["Give something forever","Take something temporarily and return it","Buy something cheap"],1],
+["Grammar","Choose the correct question.",null,["How long have you been here?","How long you are here?","How long do you been here?"],0],
+["Reading","What must people do before joining a class?","The community centre offers free art classes. Registration is required because places are limited.",["Pay for materials","Register","Bring a teacher"],1],
+["Grammar","I have never ___ sushi.",null,["eat","ate","eaten"],2],
+["Conversation","You are asking for directions.",null,["Could you tell me how to get to the station?","Where station is yesterday?","You go me station."],0],
+["Vocabulary","What does “improve” mean?",null,["Make better","Forget completely","Make smaller"],0],
+["Grammar","There ___ too many people here.",null,["is","are","be"],1],
+["Grammar","This exercise is ___ than the last one.",null,["difficult","more difficult","most difficult"],1],
+["Conversation","Your friend apologises for being late. You say:",null,["That's okay. Don't worry.","You are welcome for late.","I late you too."],0],
+["Reading","What has Maya recently achieved?","Maya started learning guitar six months ago. She practises every evening and has learned her first complete song.",["Bought a piano","Learned a complete song","Started a new school"],1]],
+B1:[
+["Grammar","If I had more free time, I ___ a new language.",null,["learn","will learn","would learn"],2],
+["Vocabulary","What does “reliable” mean?",null,["Someone you can trust","Someone always late","Something expensive"],0],
+["Conversation","You disagree politely during a discussion.",null,["I see your point, but I think there is another way to look at it.","That's stupid and wrong.","No, because I said so."],0],
+["Grammar","Choose the correct sentence.",null,["I've been studying English for three years.","I study English since three years.","I've study English for three years."],0],
+["Reading","What is one argument in favour of bicycle lanes?","Many cities are investing in bicycle lanes to reduce traffic and pollution. Supporters say safer routes encourage people to leave their cars at home.",["They make cars faster.","They may encourage cycling instead of driving.","They remove public transport."],1],
+["Grammar","By the time we arrived, the concert ___.",null,["had started","has start","was start"],0],
+["Vocabulary","What does “to figure out” mean?",null,["To understand or solve something","To decorate something","To postpone a meeting"],0],
+["Conversation","A colleague asks you to take on extra work, but you cannot.",null,["I'd like to help, but I don't have the capacity this week.","I no can, never ask.","I am not work yesterday."],0],
+["Grammar","The report ___ by the manager yesterday.",null,["was written","wrote","has writing"],0],
+["Reading","How did the club help Daniel?","When Daniel moved to a new town, joining a photography club helped him meet people with similar interests.",["Found him a job","Helped him connect with people","Made him move back"],1],
+["Grammar","She suggested ___ a short break.",null,["to take","taking","take"],1],
+["Vocabulary","Which is closest in meaning to “although”?",null,["Despite the fact that","Because of","As a result"],0],
+["Conversation","You want to clarify a point in a meeting.",null,["Could you explain what you mean by that?","You are not clear, stop.","What you meaning?"],0],
+["Grammar","“I am tired,” he said. (Reported speech)",null,["He said that he was tired.","He said that I am tired.","He told he tired."],0],
+["Reading","What challenge does the text mention?","Remote work offers flexibility, but without a routine employees may struggle to separate professional responsibilities from personal time.",["Remote workers cannot communicate","Separating work and personal life","Employees have no flexibility"],1],
+["Grammar","I wish I ___ more confident when speaking.",null,["am","were","will be"],1],
+["Vocabulary","If a plan is “feasible”, it is...",null,["Possible and practical","Extremely confusing","Already cancelled"],0],
+["Conversation","You are giving a balanced opinion about social media.",null,["It has benefits, although it can also be distracting.","It is only good and never causes problems.","I don't know nothing about it."],0],
+["Grammar","Neither of the answers ___ correct.",null,["are","is","be"],1],
+["Reading","What is the main idea?","A small study found that students reviewing material in short sessions over several days remembered more than those studying in one long session.",["Long study sessions are always best","Spreading study across days may improve memory","Students should study less overall"],1],
+["Grammar","Despite ___ tired, she finished the assignment.",null,["being","was","be"],0],
+["Vocabulary","What does “to make up for” mean?",null,["To compensate for something","To invent a language","To cancel a plan"],0],
+["Conversation","You want to make a suggestion in a group.",null,["Perhaps we could try a different approach.","You all must do my idea.","I suggested yesterday already."],0],
+["Grammar","If I had known, I ___ called you.",null,["would have","will have","would"],0]]
+};
+let level="A1",qs=[],idx=0,ans=[];
+const el=id=>document.getElementById(id);
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(l){level=l;qs=shuffle(data[l]).slice(0,15);idx=0;ans=Array(15).fill(null);el("home").classList.add("hidden");el("results").classList.add("hidden");el("quiz").classList.remove("hidden");draw();scrollTo(0,0)}
+function draw(){let q=qs[idx];el("lev").textContent=level+" · ENGLISH TEST";el("count").textContent=`Pregunta ${idx+1} de 15`;el("bar").style.width=(idx+1)/15*100+"%";el("kind").textContent=q[0].toUpperCase();el("prompt").textContent=q[1];el("passage").textContent=q[2]||"";el("passage").classList.toggle("hidden",!q[2]);el("options").innerHTML="";q[3].forEach((v,i)=>{let b=document.createElement("button");b.className="opt"+(ans[idx]===i?" sel":"");b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>{ans[idx]=i;draw()};el("options").append(b)});el("next").disabled=ans[idx]===null;el("next").textContent=idx===14?"Ver resultados →":"Siguiente →"}
+function finish(){let score=0,stats={};qs.forEach((q,i)=>{let c=q[0];stats[c]??={r:0,n:0};stats[c].n++;if(ans[i]===q[4]){score++;stats[c].r++}});let cats=Object.entries(stats).map(([name,s])=>({name,...s,rate:s.r/s.n})).sort((a,b)=>b.rate-a.rate),strong=cats.filter(x=>x.rate>=.6),weak=cats.filter(x=>x.rate<.6);el("resultTitle").textContent=level+" · Tu resultado";el("score").textContent=score+" / 15";el("message").textContent=score>=13?"¡Excelente trabajo! Tienes un manejo sólido de este conjunto de preguntas.":score>=10?"¡Vas por buen camino! Sigue practicando para ganar seguridad.":score>=7?"Tienes una buena base para seguir creciendo. Revisa tus errores.":"No te desanimes: este resultado te muestra qué puedes practicar ahora.";el("strong").textContent=strong.length?strong.map(x=>x.name+" ("+x.r+"/"+x.n+")").join(" · "):"Todavía no hay una categoría claramente fuerte.";el("weak").textContent=weak.length?weak.map(x=>x.name+" ("+x.r+"/"+x.n+")").join(" · "):"No aparece una debilidad marcada en este intento.";el("tip").textContent=weak.length?"Dedica más tiempo a "+weak[0].name.toLowerCase()+". Revisa tus respuestas y practica con ejemplos nuevos.":"Mantén la constancia y prueba otro cuestionario para comprobar tus avances.";el("review").innerHTML="";qs.forEach((q,i)=>{let ok=ans[i]===q[4],d=document.createElement("div");d.className="reviewitem";let a=document.createElement("b");a.className=ok?"good":"bad";a.textContent=(i+1)+". "+(ok?"✓ Correcta":"✗ Para revisar")+" · "+q[0];let p=document.createElement("p");p.textContent=q[1];let p2=document.createElement("p");p2.className="muted";p2.textContent="Tu respuesta: "+q[3][ans[i]]+" · Correcta: "+q[3][q[4]];d.append(a,p,p2);el("review").append(d)});el("quiz").classList.add("hidden");el("results").classList.remove("hidden");scrollTo(0,0)}
+document.querySelectorAll(".level").forEach(b=>b.onclick=()=>start(b.dataset.level));el("next").onclick=()=>{if(idx<14){idx++;draw()}else finish()};el("exit").onclick=()=>{el("quiz").classList.add("hidden");el("home").classList.remove("hidden")};el("homebtn").onclick=()=>{el("results").classList.add("hidden");el("home").classList.remove("hidden")};el("retry").onclick=()=>start(level);
+</script></body></html>
